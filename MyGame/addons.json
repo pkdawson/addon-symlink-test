@@ -1,0 +1,8 @@
+{
+    "addons": {
+        "MyPlugin": {
+            "url": "../shared/MyPlugin",
+            "source": "symlink"
+        }
+    }
+}

@@ -1,0 +1,36 @@
+name: Reproduce symlink bug
+
+on:
+  - push
+
+jobs:
+  repro:
+    strategy:
+      fail-fast: false
+      matrix:
+        godotenv_ver: ["2.16.1", "2.16.2"]
+
+    name: GodotEnv ${{ matrix.godotenv_ver }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install GodotEnv
+        run: dotnet tool install -g chickensoft.GodotEnv --version ${{ matrix.godotenv_ver }}
+
+      - name: Install addon
+        working-directory: MyGame
+        run: godotenv addons install
+
+      - name: Check addon installation
+        working-directory: MyGame
+        shell: bash
+        run: |
+          ls -al
+          ls -al addons
+          ls -al addons/MyPlugin
+          cat addons/MyPlugin/test.txt
